@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.DS_Store
+
+# demos, memories, checkpoints, logs and videos
+demo_data/
+examples/memory/
+examples/experiments/*/first_run*/
+videos/
+wandb/
+*.pkl
+*.npz

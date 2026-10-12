@@ -1,0 +1,18 @@
+<library path="serl_franka_controllers_ros2">
+  <class name="serl_franka_controllers_ros2/CartesianImpedanceController"
+         type="serl_franka_controllers_ros2::CartesianImpedanceController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Cartesian impedance controller with PID error clipping, nullspace control,
+      and dynamic compliance parameter updates. Designed for online RL with Franka robots.
+    </description>
+  </class>
+  <class name="serl_franka_controllers_ros2/JointPositionController"
+         type="serl_franka_controllers_ros2::JointPositionController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Joint position controller for resetting the robot to a target configuration
+      with a quintic blend over 10 seconds.
+    </description>
+  </class>
+</library>

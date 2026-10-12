@@ -1,0 +1,70 @@
+# Controller configuration for serl_franka_controllers_ros2
+# This file should be passed to franka.launch.py via controllers_yaml argument:
+#   ros2 launch franka_bringup franka.launch.py controllers_yaml:=<path_to_this_file> ...
+
+/**:
+  controller_manager:
+    ros__parameters:
+      update_rate: 1000
+      thread_priority: 98
+
+      cartesian_impedance_controller:
+        type: serl_franka_controllers_ros2/CartesianImpedanceController
+
+      joint_position_controller:
+        type: serl_franka_controllers_ros2/JointPositionController
+
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+
+      franka_robot_state_broadcaster:
+        type: franka_robot_state_broadcaster/FrankaRobotStateBroadcaster
+
+/**:
+  franka_robot_state_broadcaster:
+    ros__parameters:
+      lock_try_count: 1
+      lock_sleep_interval: 1
+      lock_log_error: true
+      lock_update_success: false
+
+/**:
+  cartesian_impedance_controller:
+    ros__parameters:
+      robot_type: fr3
+      arm_prefix: ""
+      # Compliance parameters (equivalent to ROS1 dynamic_reconfigure defaults)
+      translational_stiffness: 2000.0
+      translational_damping: 89.0
+      rotational_stiffness: 150.0
+      rotational_damping: 7.0
+      nullspace_stiffness: 0.2
+      joint1_nullspace_stiffness: 100.0
+      translational_clip_neg_x: 0.01
+      translational_clip_neg_y: 0.01
+      translational_clip_neg_z: 0.01
+      translational_clip_x: 0.01
+      translational_clip_y: 0.01
+      translational_clip_z: 0.01
+      rotational_clip_neg_x: 0.05
+      rotational_clip_neg_y: 0.05
+      rotational_clip_neg_z: 0.05
+      rotational_clip_x: 0.05
+      rotational_clip_y: 0.05
+      rotational_clip_z: 0.05
+      translational_Ki: 0.0
+      rotational_Ki: 0.0
+
+/**:
+  joint_position_controller:
+    ros__parameters:
+      robot_type: fr3
+      arm_prefix: ""
+      target_joint_positions:
+        - 0.0
+        - 0.0
+        - 0.0
+        - -1.9
+        - 0.0
+        - 2.0
+        - 0.0
