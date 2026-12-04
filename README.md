@@ -1,6 +1,6 @@
 # REMA on Robot
 
-REMA (Reinforcement Learning with Explicit Manifold Alignment) for real-robot reinforcement
+[REMA](https://wkguo.github.io/REMA/) (Reinforcement Learning with Explicit Manifold Alignment) for real-robot reinforcement
 learning on a Franka arm. This repository is built on
 [HIL-SERL](https://github.com/rail-berkeley/hil-serl) and keeps its structure: the SAC/RLPD
 agents, the actor-learner loop, the Franka gym environment and SpaceMouse interventions all
